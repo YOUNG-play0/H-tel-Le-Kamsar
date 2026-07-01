@@ -326,6 +326,32 @@ section{position:relative}
 .team-highlight .big{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold);font-weight:700;line-height:1}
 .team-highlight small{font-size:.85rem;color:var(--gray);display:block;max-width:180px}
 
+/* ============ GALLERY ============ */
+.gallery{background:#fff}
+.gal-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px;
+}
+.gal-item{
+  position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gal-item:hover img{transform:scale(1.1)}
+.gal-item::after{
+  content:attr(data-cap);position:absolute;left:0;bottom:0;width:100%;
+  padding:26px 16px 14px;color:#fff;font-size:.85rem;font-weight:600;
+  background:linear-gradient(to top,rgba(18,46,33,.85),transparent);
+  transform:translateY(100%);transition:transform .4s ease;
+}
+.gal-item:hover::after{transform:translateY(0)}
+.gal-item.tall{grid-row:span 2}
+.gal-item.wide{grid-column:span 2}
+@media(max-width:760px){
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .gal-item.wide{grid-column:span 2}
+  .gal-item.tall{grid-row:span 1}
+}
+
 /* ============ REVIEWS ============ */
 .reviews{background:var(--cream)}
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -484,6 +510,7 @@ section{position:relative}
       <li><a href="#chambres">Chambres</a></li>
       <li><a href="#chambres">Roulottes</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#galerie">Galerie</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -717,6 +744,43 @@ section{position:relative}
           <span class="big">6</span>
           <small>professionnels disponibles pour votre confort, à toute heure</small>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section-pad gallery" id="galerie">
+  <div class="container">
+    <div class="center-head">
+      <span class="eyebrow reveal">En images</span>
+      <h2 class="section-title reveal">La vie à l'Hôtel Le Kamsar</h2>
+      <p class="section-lead reveal">Un aperçu authentique de nos espaces, de nos chambres et des petites attentions du quotidien.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item tall reveal" data-cap="Extérieur — toujours impeccable">
+        <img src="images/146321891_487523635986115_2708510447849430151_n.jpg" alt="Extérieur fleuri de l'hôtel" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800'">
+      </div>
+      <div class="gal-item reveal reveal-delay-1" data-cap="Chambre simple">
+        <img src="images/89926768_222412745830540_470543431400161280_n.jpg" alt="Chambre simple décorée" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800'">
+      </div>
+      <div class="gal-item reveal reveal-delay-2" data-cap="Roulotte chaleureuse">
+        <img src="images/473273041_1431771424894660_8194701693055700799_n.jpg" alt="Roulotte / bungalow" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800'">
+      </div>
+      <div class="gal-item wide reveal" data-cap="Service pressing & linge — hebdomadaire gratuit">
+        <img src="images/469828302_1410088050396331_670252886765964381_n.jpg" alt="Service pressing et linge" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800'">
+      </div>
+      <div class="gal-item reveal reveal-delay-1" data-cap="Petit-déjeuner copieux">
+        <img src="images/469098165_1405230720882064_1379275549322403058_n.jpg" alt="Petit-déjeuner copieux" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494597564530-871f2b93ac55?w=800'">
+      </div>
+      <div class="gal-item reveal reveal-delay-2" data-cap="Notre équipe à votre service">
+        <img src="images/473039209_1431768318228304_2023406421693381003_n.jpg" alt="Équipe de l'hôtel" loading="lazy"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800'">
       </div>
     </div>
   </div>
